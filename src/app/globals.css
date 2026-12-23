@@ -1,0 +1,530 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+}
+
+:root {
+  /* Natural Calm Architectural Palette — Softened Cool Stone (Less Stark White) */
+  --bg-pure: #eef1f5;
+  --bg-subtle: #e6ebf1;
+  --bg-surface: #e0e6ee;
+  --line-hairline: #d4dce6;
+  --line-strong: #bcc7d6;
+  --ink-primary: #0b0b0b;
+  --ink-secondary: #2d3748;
+  --ink-muted: #526074;
+
+  /* Rich Metallic Gold Gradient System */
+  --gold-deep: #7a5610;
+  --gold-bronze: #a0731b;
+  --gold-bullion: #d4af37;
+  --gold-champagne: #f8e89a;
+  --gold-specular: #fcf5c7;
+  --gold-gradient: linear-gradient(
+    125deg,
+    #7a5610 0%,
+    #b88a28 19%,
+    #f8e89a 39%,
+    #d4af37 55%,
+    #9b6e18 77%,
+    #f2dc84 100%
+  );
+  --gold-gradient-x: linear-gradient(
+    90deg,
+    #7a5610 0%,
+    #c6972c 26%,
+    #fcf5c7 50%,
+    #c6972c 74%,
+    #7a5610 100%
+  );
+  --gold-gradient-soft: linear-gradient(
+    135deg,
+    rgba(122, 86, 16, 0.14) 0%,
+    rgba(248, 232, 154, 0.24) 50%,
+    rgba(212, 175, 55, 0.12) 100%
+  );
+}
+
+html {
+  background-color: #eef1f5;
+  color: #0b0b0b;
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #eef1f5;
+  color: #0b0b0b;
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+::selection {
+  background: rgba(212, 175, 55, 0.24);
+  color: #0b0b0b;
+}
+
+/* Custom Architectural Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #9b6e18 0%, #f2dc84 50%, #7a5610 100%);
+  border-radius: 999px;
+}
+
+/* Metallic Gold Text Effect with Subtle Live Specular Sheen */
+.text-gold-metallic {
+  background-image: linear-gradient(
+    115deg,
+    #7a5610 0%,
+    #b88a28 22%,
+    #e5c85c 40%,
+    #fcf5c7 50%,
+    #d4af37 62%,
+    #8c6215 84%,
+    #e9cf6b 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-sheen 7.5s linear infinite;
+}
+
+.bg-gold-metallic {
+  background-image: var(--gold-gradient);
+  background-size: 180% 180%;
+}
+
+.bg-gold-hairline {
+  background-image: var(--gold-gradient-x);
+}
+
+/* Restored Curated Mixed Luxury Card Palette */
+.card-champagne {
+  position: relative;
+  background: linear-gradient(155deg, #fbf6e6 0%, #f1e5c4 100%);
+  color: #1c1508;
+  box-shadow: 0 20px 48px -28px rgba(112, 82, 22, 0.28);
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-gold-royal {
+  position: relative;
+  background: linear-gradient(145deg, #f9edc3 0%, #edd382 48%, #dfb956 100%);
+  color: #171206;
+  box-shadow: 0 22px 52px -28px rgba(138, 95, 16, 0.42);
+}
+
+.card-emerald {
+  position: relative;
+  background: linear-gradient(155deg, #133329 0%, #0d241d 60%, #081813 100%);
+  color: #f8faf8;
+  box-shadow: 0 24px 58px -30px rgba(8, 24, 19, 0.55);
+}
+
+.card-espresso {
+  position: relative;
+  background: linear-gradient(155deg, #2d1f14 0%, #1d140c 60%, #140d07 100%);
+  color: #faf6f0;
+  box-shadow: 0 24px 58px -30px rgba(20, 13, 7, 0.55);
+}
+
+.card-charcoal {
+  position: relative;
+  background: linear-gradient(155deg, #222224 0%, #161618 60%, #101012 100%);
+  color: #f7f7f7;
+  box-shadow: 0 24px 58px -30px rgba(16, 16, 18, 0.52);
+}
+
+.card-obsidian {
+  position: relative;
+  background: linear-gradient(155deg, #0f1829 0%, #0b1220 55%, #070c16 100%);
+  color: #f8fafc;
+  box-shadow: 0 24px 60px -30px rgba(7, 12, 22, 0.55);
+}
+
+.card-obsidian::before,
+.card-emerald::before,
+.card-espresso::before,
+.card-gold-royal::before,
+.card-champagne::before,
+.card-charcoal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(248, 232, 154, 0.65) 0%,
+    rgba(212, 175, 55, 0.36) 45%,
+    rgba(160, 115, 27, 0.54) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#ffffff 0 0) content-box,
+    linear-gradient(#ffffff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.card-obsidian:hover,
+.card-emerald:hover,
+.card-espresso:hover,
+.card-gold-royal:hover,
+.card-champagne:hover,
+.card-charcoal:hover {
+  box-shadow:
+    0 30px 68px -28px rgba(15, 14, 13, 0.45),
+    0 0 0 1px rgba(212, 175, 55, 0.24);
+}
+
+/* Ultra-Luxury Double-Beveled Jewel Crest for Header Logo */
+.logo-crest-premium {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  padding: 2.5px;
+  background: linear-gradient(
+    135deg,
+    #7a520b 0%,
+    #f9e899 28%,
+    #b88920 52%,
+    #fff4b8 74%,
+    #7a520b 100%
+  );
+  background-size: 220% 220%;
+  animation:
+    logo-border-shimmer 5s ease-in-out infinite,
+    logo-halo-breathe 4.2s ease-in-out infinite;
+}
+
+.logo-crest-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid rgba(160, 115, 27, 0.25);
+}
+
+.logo-crest-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 246, 196, 0.65) 48%,
+    rgba(255, 255, 255, 0.78) 52%,
+    transparent 75%
+  );
+  transform: translateX(-140%);
+  animation: logo-sweep 4.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes logo-border-shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes logo-halo-breathe {
+  0%,
+  100% {
+    box-shadow: 0 2px 10px -2px rgba(180, 134, 30, 0.28);
+  }
+  50% {
+    box-shadow: 0 4px 18px -2px rgba(212, 175, 55, 0.58);
+  }
+}
+
+@keyframes logo-sweep {
+  0%,
+  42% {
+    transform: translateX(-140%);
+  }
+  72%,
+  100% {
+    transform: translateX(140%);
+  }
+}
+
+/* Header Bottom Liquid Gold Hairline */
+.header-gold-rail {
+  background-image: linear-gradient(
+    90deg,
+    rgba(138, 95, 16, 0.25) 0%,
+    rgba(212, 175, 55, 0.85) 35%,
+    rgba(252, 240, 168, 1) 50%,
+    rgba(212, 175, 55, 0.85) 65%,
+    rgba(138, 95, 16, 0.25) 100%
+  );
+  background-size: 200% auto;
+  animation: gold-sheen 6s linear infinite;
+}
+
+/* Lighter Metallic Gold Text for Dark Midnight Cards */
+.text-gold-light {
+  background-image: linear-gradient(
+    115deg,
+    #d4af37 0%,
+    #f8e89a 30%,
+    #fff7d1 50%,
+    #e5c158 72%,
+    #c6972c 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-sheen 7.5s linear infinite;
+}
+
+/* Razor-thin 1px Metallic Gold Gradient Frame */
+.gold-frame {
+  position: relative;
+  background: #ffffff;
+}
+
+.gold-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    130deg,
+    rgba(122, 86, 16, 0.55) 0%,
+    rgba(248, 232, 154, 0.85) 35%,
+    rgba(212, 175, 55, 0.5) 60%,
+    rgba(122, 86, 16, 0.4) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#ffffff 0 0) content-box,
+    linear-gradient(#ffffff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* High-Contrast Sharp Metallic Gold Text for Hero Over Bright Photos */
+.text-gold-hero-sharp {
+  background-image: linear-gradient(
+    115deg,
+    #4d3104 0%,
+    #875c0d 20%,
+    #c89622 40%,
+    #ebd06c 50%,
+    #9e6e11 66%,
+    #5c3b05 88%,
+    #b5841d 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-sheen 6.5s linear infinite;
+}
+
+/* Sleek Pure Black Consultation Popup — Gold shimmer ONLY at bottom button */
+.popup-gold-glow {
+  position: relative;
+  background: linear-gradient(180deg, #0b0b0c 0%, #050506 100%);
+  border: 1px solid #27272a;
+  color: #f8fafc;
+  box-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.82);
+}
+
+.popup-gold-shimmer {
+  display: none;
+}
+
+@keyframes gold-border-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(212, 175, 55, 0.3),
+      0 0 36px -6px rgba(212, 175, 55, 0.44),
+      0 28px 70px -24px rgba(0, 0, 0, 0.72);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(252, 240, 178, 0.65),
+      0 0 58px -4px rgba(232, 193, 76, 0.72),
+      0 28px 70px -24px rgba(0, 0, 0, 0.72);
+  }
+}
+
+@keyframes popup-sheen-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+/* Metallic Primary CTA Button — Stationary (no jump/move on hover) */
+.btn-gold-primary {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(
+    115deg,
+    #8a5f10 0%,
+    #c99728 24%,
+    #fcf0a8 50%,
+    #d4a635 74%,
+    #8a5f10 100%
+  );
+  background-size: 220% 100%;
+  color: #0b0b0b;
+  transition:
+    background-position 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: gold-sheen 5.5s linear infinite;
+}
+
+.btn-gold-primary:hover {
+  background-position: 100% 0;
+  box-shadow: 0 10px 26px -8px rgba(180, 134, 30, 0.55);
+}
+
+.btn-gold-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-gold-primary:hover::after {
+  transform: translateX(120%);
+}
+
+/* Metallic Outline Button */
+.btn-gold-outline {
+  position: relative;
+  background: #ffffff;
+  color: #0b0b0b;
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-gold-outline:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -12px rgba(156, 114, 29, 0.28);
+}
+
+/* Editorial Ticker Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle Gold Specular Sweep */
+@keyframes gold-sheen {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+/* Vertical Scroll Cue Drop */
+@keyframes scroll-line {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  35% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  65% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+.animate-scroll-line {
+  animation: scroll-line 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* AOS Override for Architectural Precision */
+[data-aos] {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-gold-metallic,
+  .text-gold-hero-sharp,
+  .text-gold-light,
+  .logo-crest-premium,
+  .logo-crest-inner::after,
+  .header-gold-rail,
+  .popup-gold-glow,
+  .popup-gold-shimmer,
+  .btn-gold-primary,
+  .animate-marquee,
+  .animate-scroll-line {
+    animation: none !important;
+  }
+
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
