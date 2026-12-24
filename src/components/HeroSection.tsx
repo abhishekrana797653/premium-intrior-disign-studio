@@ -67,12 +67,12 @@ export function HeroSection({ heroSrc, onOpenBooking }: HeroSectionProps) {
         style={{ opacity: copyOpacity, y: copyY }}
         className="relative z-20 mx-auto flex w-full max-w-[1060px] flex-col items-center px-6 pb-24 pt-12 text-center sm:px-10"
       >
-        {/* Step 1–3: Line-Masked Heading — Razor Sharp, Zero Blur */}
+        {/* Step 1–3: Line-Masked Heading — Razor Sharp Crisp White & Luminous Gold Over Sunset Photo */}
         <h1
           style={{
-            textShadow: "0 1px 2px rgba(255,255,255,0.85)",
+            textShadow: "0 2px 14px rgba(10,8,5,0.62), 0 1px 3px rgba(0,0,0,0.7)",
           }}
-          className="font-serif text-[clamp(2.45rem,6.5vw,5.65rem)] font-medium leading-[1.03] tracking-[-0.02em] text-[#0B0B0B]"
+          className="font-serif text-[clamp(2.45rem,6.5vw,5.65rem)] font-medium leading-[1.03] tracking-[-0.02em] text-white"
         >
           <span className="block overflow-hidden pb-1">
             <motion.span
@@ -112,14 +112,14 @@ export function HeroSection({ heroSrc, onOpenBooking }: HeroSectionProps) {
                 ease: EASE_ARCHITECTURAL,
               }}
               style={{ textShadow: "none" }}
-              className="text-gold-hero-sharp block italic font-semibold"
+              className="text-gold-light block italic font-semibold drop-shadow-[0_2px_10px_rgba(10,8,5,0.75)]"
             >
               Your Lifestyle.
             </motion.span>
           </span>
         </h1>
 
-        {/* Step 4: Sub-Heading */}
+        {/* Step 4: Clean Luxury Serif Sub-Heading — Stylish Black Text, Zero Box or Effect */}
         <motion.p
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -129,12 +129,12 @@ export function HeroSection({ heroSrc, onOpenBooking }: HeroSectionProps) {
             ease: EASE_ARCHITECTURAL,
           }}
           style={{
-            textShadow: "0 1px 2px rgba(255,255,255,0.92)",
+            textShadow: "0 1px 2px rgba(255,255,255,0.82)",
           }}
-          className="mt-7 max-w-[600px] text-[14.5px] font-medium leading-[1.82] tracking-[0.015em] text-[#111111] sm:text-[16.5px]"
+          className="font-serif mt-7 max-w-[650px] text-[19.5px] font-semibold italic leading-[1.58] tracking-[0.02em] text-[#090909] sm:text-[23.5px]"
         >
-          Luxury residential and commercial interior design shaped with pure white
-          architectural clarity and brushed metallic gold craftsmanship.
+          Luxury residential sanctuaries &amp; bespoke commercial interiors —
+          sculpted for timeless, elevated living.
         </motion.p>
 
         {/* Step 5: High-Converting Dual CTAs */}
@@ -182,7 +182,10 @@ export function HeroSection({ heroSrc, onOpenBooking }: HeroSectionProps) {
           className="pointer-events-auto flex flex-col items-center gap-2"
           aria-label="Scroll down"
         >
-          <span className="text-[9px] font-medium uppercase tracking-[0.3em] text-[#7A5610]">
+          <span
+            style={{ textShadow: "0 1px 4px rgba(0,0,0,0.8)" }}
+            className="text-[9px] font-semibold uppercase tracking-[0.3em] text-[#F2DC84]"
+          >
             Scroll
           </span>
           <span className="relative h-9 w-[1px] overflow-hidden bg-[#D4DCE6]">

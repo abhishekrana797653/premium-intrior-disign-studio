@@ -345,13 +345,15 @@ body {
   animation: gold-sheen 6.5s linear infinite;
 }
 
-/* Sleek Pure Black Consultation Popup — Gold shimmer ONLY at bottom button */
+/* Luxurious Metallic Champagne-Gold Consultation Popup */
 .popup-gold-glow {
   position: relative;
-  background: linear-gradient(180deg, #0b0b0c 0%, #050506 100%);
-  border: 1px solid #27272a;
-  color: #f8fafc;
-  box-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.82);
+  background: linear-gradient(155deg, #fbf4dc 0%, #f3e4b2 52%, #e6cb78 100%);
+  border: 1.5px solid #c99b2e;
+  color: #171206;
+  box-shadow:
+    0 32px 84px -20px rgba(156, 112, 24, 0.52),
+    0 0 0 1px rgba(248, 232, 154, 0.65);
 }
 
 .popup-gold-shimmer {

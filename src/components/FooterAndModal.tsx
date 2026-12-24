@@ -363,35 +363,37 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
             onClick={(e) => e.stopPropagation()}
             className="popup-gold-glow relative flex max-h-[90svh] w-[calc(100%-1rem)] max-w-[540px] flex-col overflow-hidden"
           >
+            <div className="bg-gold-hairline h-[3px] w-full shrink-0" />
+
             <button
               type="button"
               onClick={handleClose}
               aria-label="Close consultation dialog"
-              className="absolute right-4 top-4 z-30 inline-flex h-9 w-9 items-center justify-center border border-[#3F3F46] bg-[#141416] text-[#E4E4E7] transition-colors hover:border-white hover:text-white cursor-pointer"
+              className="absolute right-4 top-4 z-30 inline-flex h-9 w-9 items-center justify-center border border-[#B88A28]/60 bg-[#FFFDF6]/90 text-[#2E1F05] transition-colors hover:border-[#7A5610] hover:bg-white hover:text-[#0B0B0B] cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
 
             {submitted ? (
               <div className="relative z-10 overflow-y-auto p-6 py-10 text-center sm:p-9">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center border border-[#3F3F46] bg-[#141416]">
-                  <Check className="h-6 w-6 text-white" />
+                <div className="mx-auto flex h-14 w-14 items-center justify-center border border-[#B88A28]/65 bg-[#FFFDF6]">
+                  <Check className="h-6 w-6 text-[#7A5610]" />
                 </div>
-                <span className="mt-6 block text-[10px] font-semibold uppercase tracking-[0.3em] text-[#A1A1AA]">
+                <span className="mt-6 block text-[10px] font-semibold uppercase tracking-[0.3em] text-[#7A5610]">
                   {deliveryMode === "sent"
                     ? "Dispatched to Studio Email"
                     : "Ready to Send via Email"}
                 </span>
-                <h3 className="mt-2 font-serif text-[32px] font-light text-white sm:text-[36px]">
+                <h3 className="mt-2 font-serif text-[32px] font-light text-[#140F05] sm:text-[36px]">
                   Thank You, {name.split(" ")[0]}.
                 </h3>
-                <p className="mx-auto mt-3 max-w-[400px] text-[14px] font-light leading-[1.8] text-[#D4D4D8]">
+                <p className="mx-auto mt-3 max-w-[400px] text-[14px] font-normal leading-[1.8] text-[#3D2E0E]">
                   {deliveryMode === "sent" ? (
                     <>
-                      Your <span className="font-medium text-white">{bhk}</span> brief
-                      for <span className="font-medium text-white">{projectType}</span>{" "}
+                      Your <span className="font-semibold text-[#140F05]">{bhk}</span> brief
+                      for <span className="font-semibold text-[#140F05]">{projectType}</span>{" "}
                       has been emailed to{" "}
-                      <span className="font-medium text-white">
+                      <span className="font-semibold text-[#140F05]">
                         {BRAND.bookingEmail}
                       </span>
                       . Our {city} desk will reply within 24 hours.
@@ -399,9 +401,9 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
                   ) : (
                     <>
                       Tap below to dispatch your{" "}
-                      <span className="font-medium text-white">{bhk}</span> brief
+                      <span className="font-semibold text-[#140F05]">{bhk}</span> brief
                       straight to{" "}
-                      <span className="font-medium text-white">
+                      <span className="font-semibold text-[#140F05]">
                         {BRAND.bookingEmail}
                       </span>
                       .
@@ -411,7 +413,7 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
                 <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                   <a
                     href={buildMailtoHref()}
-                    className="inline-flex w-full items-center justify-center gap-2 border border-[#3F3F46] bg-[#141416] px-6 py-3.5 text-[10.5px] font-medium uppercase tracking-[0.2em] text-white transition-colors hover:border-white sm:w-auto"
+                    className="inline-flex w-full items-center justify-center gap-2 border border-[#9C721D]/65 bg-[#FFFDF6] px-6 py-3.5 text-[10.5px] font-medium uppercase tracking-[0.2em] text-[#2A1D06] transition-colors hover:border-[#7A5610] hover:bg-white sm:w-auto"
                   >
                     <Mail className="h-3.5 w-3.5" />
                     <span>Open Email Copy</span>
@@ -419,7 +421,7 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
                   <button
                     type="button"
                     onClick={handleClose}
-                    className="btn-gold-primary w-full px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.24em] sm:w-auto cursor-pointer"
+                    className="btn-gold-primary w-full border border-[#7A5610]/45 px-8 py-3.5 text-[11px] font-semibold uppercase tracking-[0.24em] sm:w-auto cursor-pointer"
                   >
                     Return to Studio
                   </button>
@@ -428,17 +430,17 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="relative z-10 flex max-h-[90svh] flex-col"
+                className="relative z-10 flex min-h-0 flex-1 flex-col"
               >
-                {/* Pure Black Scrollable Body — Gold Shimmer ONLY at Bottom Bar */}
+                {/* Warm Champagne-Gold Scrollable Body */}
                 <div className="overflow-y-auto px-5 pt-6 pb-4 sm:px-8 sm:pt-7">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#A1A1AA]">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#7A5610]">
                     Private Design Consultation
                   </span>
-                  <h3 className="mt-1.5 pr-10 font-serif text-[29px] font-light leading-tight text-white sm:text-[35px]">
+                  <h3 className="mt-1.5 pr-10 font-serif text-[29px] font-normal leading-tight text-[#140F05] sm:text-[35px]">
                     Book a Consultation
                   </h3>
-                  <p className="mt-1.5 text-[12.5px] font-light leading-[1.65] text-[#B4B4BC] sm:text-[13px]">
+                  <p className="mt-1.5 text-[12.5px] font-normal leading-[1.65] text-[#4B3914] sm:text-[13px]">
                     Select your space size &amp; share details — emailed directly to our
                     principal studio desk.
                   </p>
@@ -446,7 +448,7 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
                   <div className="mt-5 space-y-3.5">
                     {/* BHK / Space Configuration Selector */}
                     <div>
-                      <label className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E4E4E7]">
+                      <label className="mb-2 block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#5C410D]">
                         Select Configuration (BHK / Space)
                       </label>
                       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -459,8 +461,8 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
                               onClick={() => setBhk(option)}
                               className={`min-h-[42px] px-2.5 py-2 text-[11px] font-semibold tracking-[0.06em] transition-colors cursor-pointer ${
                                 active
-                                  ? "border border-white bg-white text-[#0A0A0A]"
-                                  : "border border-[#3F3F46] bg-[#141416] text-[#E4E4E7] hover:border-[#A1A1AA] hover:text-white"
+                                  ? "border border-[#7A5610] bg-[#161108] text-[#F8E89A] shadow-[0_6px_16px_-8px_rgba(22,17,8,0.55)]"
+                                  : "border border-[#C9A040]/55 bg-[#FFFDF6]/85 text-[#2D2108] hover:border-[#8C6215] hover:bg-white"
                               }`}
                             >
                               {option}
@@ -472,7 +474,7 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
 
                     {/* Suggested Scope Selector */}
                     <div>
-                      <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E4E4E7]">
+                      <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#5C410D]">
                         Suggested Project Type (Tap to Select)
                       </label>
                       <div className="flex flex-wrap gap-2">
@@ -485,8 +487,8 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
                               onClick={() => setScope(item)}
                               className={`min-h-[34px] px-3 py-1.5 text-[11px] font-medium transition-colors cursor-pointer ${
                                 active
-                                  ? "border border-white bg-white text-[#0A0A0A]"
-                                  : "border border-[#3F3F46] bg-[#141416] text-[#D4D4D8] hover:border-[#A1A1AA] hover:text-white"
+                                  ? "border border-[#7A5610] bg-[#161108] text-[#F8E89A] shadow-[0_6px_16px_-8px_rgba(22,17,8,0.55)]"
+                                  : "border border-[#C9A040]/55 bg-[#FFFDF6]/85 text-[#2D2108] hover:border-[#8C6215] hover:bg-white"
                               }`}
                             >
                               {item}
@@ -498,7 +500,7 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
 
                     {/* Suggested Style Preference */}
                     <div>
-                      <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E4E4E7]">
+                      <label className="mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#5C410D]">
                         Suggested Style Direction
                       </label>
                       <div className="flex flex-wrap gap-2">
@@ -511,8 +513,8 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
                               onClick={() => setStylePref(item)}
                               className={`min-h-[34px] px-3 py-1.5 text-[11px] font-medium transition-colors cursor-pointer ${
                                 active
-                                  ? "border border-white bg-[#27272A] text-white"
-                                  : "border border-[#3F3F46] bg-[#111113] text-[#D4D4D8] hover:border-[#A1A1AA] hover:text-white"
+                                  ? "border border-[#7A5610] bg-[#161108] text-[#F8E89A] shadow-[0_6px_16px_-8px_rgba(22,17,8,0.55)]"
+                                  : "border border-[#C9A040]/55 bg-[#FFFDF6]/85 text-[#2D2108] hover:border-[#8C6215] hover:bg-white"
                               }`}
                             >
                               {item}
@@ -524,7 +526,7 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
 
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div>
-                        <label className="mb-1 block text-[10px] font-medium uppercase tracking-[0.2em] text-[#D4D4D8]">
+                        <label className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5C410D]">
                           Full Name
                         </label>
                         <input
@@ -532,11 +534,11 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Your name"
-                          className="min-h-[44px] w-full border border-[#3F3F46] bg-[#0D0D0F] px-3.5 py-2.5 text-[14px] text-white placeholder:text-[#71717A] focus:border-white focus:outline-none"
+                          className="min-h-[44px] w-full border border-[#C9A040]/60 bg-[#FFFCF2] px-3.5 py-2.5 text-[14px] text-[#140F05] placeholder:text-[#8E7749] focus:border-[#7A5610] focus:bg-white focus:outline-none"
                         />
                       </div>
                       <div>
-                        <label className="mb-1 block text-[10px] font-medium uppercase tracking-[0.2em] text-[#D4D4D8]">
+                        <label className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5C410D]">
                           Phone / WhatsApp
                         </label>
                         <input
@@ -545,13 +547,13 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="+91 98XXX XXXXX"
-                          className="min-h-[44px] w-full border border-[#3F3F46] bg-[#0D0D0F] px-3.5 py-2.5 text-[14px] text-white placeholder:text-[#71717A] focus:border-white focus:outline-none"
+                          className="min-h-[44px] w-full border border-[#C9A040]/60 bg-[#FFFCF2] px-3.5 py-2.5 text-[14px] text-[#140F05] placeholder:text-[#8E7749] focus:border-[#7A5610] focus:bg-white focus:outline-none"
                         />
                       </div>
                     </div>
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       <div>
-                        <label className="mb-1 block text-[10px] font-medium uppercase tracking-[0.2em] text-[#D4D4D8]">
+                        <label className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5C410D]">
                           Email
                         </label>
                         <input
@@ -560,20 +562,20 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="you@domain.com"
-                          className="min-h-[44px] w-full border border-[#3F3F46] bg-[#0D0D0F] px-3.5 py-2.5 text-[14px] text-white placeholder:text-[#71717A] focus:border-white focus:outline-none"
+                          className="min-h-[44px] w-full border border-[#C9A040]/60 bg-[#FFFCF2] px-3.5 py-2.5 text-[14px] text-[#140F05] placeholder:text-[#8E7749] focus:border-[#7A5610] focus:bg-white focus:outline-none"
                         />
                       </div>
                       <div>
-                        <label className="mb-1 block text-[10px] font-medium uppercase tracking-[0.2em] text-[#D4D4D8]">
+                        <label className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5C410D]">
                           City
                         </label>
                         <select
                           value={city}
                           onChange={(e) => setCity(e.target.value)}
-                          className="min-h-[44px] w-full border border-[#3F3F46] bg-[#0D0D0F] px-3.5 py-2.5 text-[14px] text-white focus:border-white focus:outline-none"
+                          className="min-h-[44px] w-full border border-[#C9A040]/60 bg-[#FFFCF2] px-3.5 py-2.5 text-[14px] text-[#140F05] focus:border-[#7A5610] focus:bg-white focus:outline-none"
                         >
                           {BRAND.cities.map((c) => (
-                            <option key={c} value={c} className="bg-[#0D0D0F]">
+                            <option key={c} value={c} className="bg-[#FAF2D6] text-[#140F05]">
                               {c}
                             </option>
                           ))}
@@ -581,7 +583,7 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
                       </div>
                     </div>
                     <div>
-                      <label className="mb-1 block text-[10px] font-medium uppercase tracking-[0.2em] text-[#D4D4D8]">
+                      <label className="mb-1 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5C410D]">
                         Notes (Optional)
                       </label>
                       <textarea
@@ -589,23 +591,23 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder="Area, timeline, or design preference..."
-                        className="w-full resize-none border border-[#3F3F46] bg-[#0D0D0F] px-3.5 py-2.5 text-[14px] text-white placeholder:text-[#71717A] focus:border-white focus:outline-none"
+                        className="w-full resize-none border border-[#C9A040]/60 bg-[#FFFCF2] px-3.5 py-2.5 text-[14px] text-[#140F05] placeholder:text-[#8E7749] focus:border-[#7A5610] focus:bg-white focus:outline-none"
                       />
                     </div>
                     {errorMsg ? (
-                      <p className="text-[12px] text-[#FCA5A5]">{errorMsg}</p>
+                      <p className="text-[12px] font-medium text-[#991B1B]">{errorMsg}</p>
                     ) : null}
                   </div>
                 </div>
 
-                {/* Golden Shimmer ONLY at the Anchored Bottom Bar */}
-                <div className="shrink-0 bg-[#050506]">
-                  <div className="header-gold-rail h-[1.5px] w-full" />
+                {/* Anchored Metallic Gold Bottom CTA Bar */}
+                <div className="shrink-0 bg-gradient-to-b from-[#ECD68F]/85 to-[#E2C269]">
+                  <div className="bg-gold-hairline h-[1.5px] w-full" />
                   <div className="px-5 py-4 sm:px-8">
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="btn-gold-primary flex min-h-[48px] w-full items-center justify-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] disabled:opacity-70 cursor-pointer"
+                      className="btn-gold-primary flex min-h-[48px] w-full items-center justify-center gap-2 border border-[#7A5610]/45 text-[11px] font-semibold uppercase tracking-[0.24em] shadow-[0_12px_28px_-10px_rgba(122,86,16,0.45)] disabled:opacity-70 cursor-pointer"
                     >
                       {submitting ? (
                         <>
@@ -619,7 +621,7 @@ export function BookingModal({ open, preset, onClose }: BookingModalProps) {
                         </>
                       )}
                     </button>
-                    <p className="mt-2 text-center text-[10px] tracking-[0.12em] text-[#A1A1AA]">
+                    <p className="mt-2 text-center text-[10px] font-medium tracking-[0.12em] text-[#4B3914]">
                       Sent directly to {BRAND.bookingEmail}
                     </p>
                   </div>
